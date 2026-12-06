@@ -1,0 +1,27 @@
+# Kanhaiya Jee Nursing Home Care Centre
+
+> Professional home nursing, patient care and healthcare support services in New Delhi, India.
+
+## Services
+
+- Nursing Staff (B.Sc., G.N.M., A.N.M.)
+- Physiotherapy
+- Nursing Assistant (G.D.A.)
+- Emergency Staff (E.M.T.)
+- Housekeeping
+- Aaya (Maid)
+- Ambulance Service
+
+## Official Website
+
+- [Homepage](https://kanhaiya-jee-website.pages.dev/): Business information and healthcare services.
+- [Sitemap](https://kanhaiya-jee-website.pages.dev/sitemap.xml): Website page discovery.
+- [Robots](https://kanhaiya-jee-website.pages.dev/robots.txt): Crawler instructions.
+
+## Contact Information
+
+- Business: Kanhaiya Jee Nursing Home Care Centre
+- Phone: +91 9717574204
+- Address: C-24, Shiv Park Khanpur, Ambedkar Nagar, New Delhi, Delhi 110062, India.
+- [WhatsApp](https://wa.me/919717574204)
+- [Google Maps](https://maps.app.goo.gl/5m6826qxDTF3zTWM9)
