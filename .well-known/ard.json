@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:kanhaiya-jee-website.pages.dev:business-information",
+      "displayName": "Kanhaiya Jee Nursing Home Care Centre",
+      "type": "text/plain",
+      "url": "https://kanhaiya-jee-website.pages.dev/llms.txt",
+      "description": "Public information about home nursing, patient care, physiotherapy, nursing assistants, emergency staff, housekeeping, Aaya and ambulance services in New Delhi, India.",
+      "tags": [
+        "healthcare",
+        "home-nursing",
+        "patient-care",
+        "physiotherapy",
+        "elderly-care",
+        "new-delhi",
+        "india"
+      ],
+      "representativeQueries": [
+        "Find home nursing services in New Delhi",
+        "Find nursing assistants for home patient care in Delhi",
+        "Find home physiotherapy services in Delhi",
+        "Find elderly care and ambulance service information",
+        "Find contact information for Kanhaiya Jee Nursing Home Care Centre"
+      ]
+    }
+  ]
+}
