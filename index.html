@@ -440,5 +440,74 @@ if (themeButton) {
 }
 
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>document.querySelector('[name=service]').value=a.dataset.service));document.querySelector('#care-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const msg=`Hello, I would like to enquire about home care. Name: ${f.get('name')}. Service: ${f.get('service')}. Preferred support: ${f.get('shift')}.`;window.open('https://wa.me/919717574204?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');});</script><script src="./kjhms-reviews.js" defer></script>
+<script>
+;(()=>{
+if(document.querySelector('kj-care'))return;
+const host=document.createElement('kj-care');document.body.append(host);
+const root=host.attachShadow({mode:'open'}),solo=!!document.querySelector('meta[name="care-demo"]');
+root.innerHTML=`<style>
+*{box-sizing:border-box} :host{font:16px/1.5 system-ui,sans-serif;color:#213934;letter-spacing:normal;text-align:left}
+button,a,input{font:inherit;border:1px solid #c4d6ce;border-radius:14px;padding:11px 14px;color:#115444;background:white;text-decoration:none;cursor:pointer;text-align:left}
+button:hover,a:hover{background:#e6f5ef}button:focus-visible,a:focus-visible,input:focus{outline:3px solid #ca9544}
+#open{position:fixed;z-index:9998;right:16px;bottom:100px;background:#123d35;color:#ffdf9d;border-color:#d3ac6a;box-shadow:0 4px 18px #0003;border-radius:32px;font-weight:650}
+section{position:fixed;right:14px;bottom:16px;width:min(395px,calc(100vw - 28px));max-height:calc(100dvh - 32px);background:#faf8f2;z-index:2147483646;border-radius:24px;overflow:auto;box-shadow:0 16px 64px #071d2355;border:1px solid #c5aa74;overscroll-behavior:contain}
+section.solo{position:relative;right:auto;bottom:auto;margin:3dvh auto;width:min(460px,94vw);max-height:94dvh}
+header{background:#103e36;color:white;padding:18px;display:flex;gap:10px;align-items:center}
+strong{font:24px Georgia;color:#ffe1a7}small{display:block;font-size:12px}
+header button{margin-left:auto;background:transparent;border-color:#ffffff55;color:white;padding:7px 10px;font-size:14px}
+header button:hover{background:#32685c}
+main{padding:20px;display:grid;gap:10px}p{margin:0 0 6px;white-space:pre-line;overflow-wrap:anywhere}
+em{font:700 12px system-ui;color:#86602a;letter-spacing:1px}
+.primary{background:#126451;color:white;text-align:center;font-weight:650}.primary:hover{background:#174d42}
+footer{padding:0 20px 16px;font-size:13px;color:#57625e}footer a{padding:0;border:none;background:none;text-decoration:underline}input{width:100%;cursor:text}label{font-weight:600}
+</style><button id="open">✦ Care Chat</button><section hidden aria-label="Care chat"><header><div><strong>Kanhaiya Jee</strong><small>Nursing Home Care Centre</small></div><button id="lang"></button><button id="close" aria-label="Close">×</button></header><main aria-live="polite"></main><footer></footer></section>`;
+const q=s=>root.querySelector(s),panel=q('section'),main=q('main'),launch=q('#open');
+let en=false,step=0,mode=0,service=0,area='',date='',hours=0;
+const t=(h,e)=>en?e:h,services=()=>en?['Qualified nursing','Physiotherapy','Nursing assistant (GDA)','Emergency staff (EMT)','Housekeeping','Aaya / Maid','Ambulance service']:['नर्सिंग सेवा','फिजियोथेरेपी','नर्सिंग असिस्टेंट (GDA)','इमरजेंसी स्टाफ (EMT)','हाउसकीपिंग','आया / मेड','एम्बुलेंस सेवा'],shifts=()=>en?['8 hours','12 hours','24 hours','Discuss with team']:['8 घंटे','12 घंटे','24 घंटे','टीम से बात करके तय करेंगे'];
+function add(tag,text,action){const x=document.createElement(tag);x.textContent=text;if(action)x.onclick=action;main.append(x);return x}
+const btn=(s,f)=>add('button',s,f),link=(s,url)=>{const a=add('a',s);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+function go(n){step=n;render()}
+function reset(){area=date='';hours=3;go(0)}
+function render(){
+panel.lang=en?'en':'hi';q('#lang').textContent=t('English','हिन्दी');main.replaceChildren();
+q('footer').innerHTML=t('मेडिकल रिपोर्ट या निजी जानकारी यहाँ न लिखें। इमरजेंसी में ','Do not enter medical or personal details. In an emergency call ')+'<a href="tel:112">112</a>'+t(' पर कॉल करें।','.');
+add('em',t('स्वचालित सहायक','CARE ASSISTANT'));
+if(!step){
+add('p',t('नमस्ते! मैं आपकी क्या मदद कर सकता हूँ?','Hello! How can I help you today?'));
+[t('होम केयर की बुकिंग पूछें','Request care'),t('सर्विस का रेट पूछें','Ask about charges'),t('नौकरी की जानकारी लें','Ask about jobs')].forEach((s,i)=>btn(s,()=>{mode=i;area=date="";go(1)}));
+link(t('टीम को कॉल करें','Call the team')+' · 9717574204','tel:+919717574204');
+link(t('Google Maps पर देखें','View on Google Maps'),'https://maps.app.goo.gl/5m6826qxDTF3zTWM9');
+}else if(step===1){
+add('p',mode===2?t('किस काम के लिए पूछना है?','Which role interests you?'):mode?t('रेट हमारी टीम बताएगी। कौन सी सेवा चाहिए?','Our team confirms prices. Which service do you need?'):t('कौन सी सेवा चाहिए?','Which service do you need?'));
+services().forEach((s,i)=>btn(s,()=>{service=i;hours=3;go(2)}));
+}else if(step===2){
+add('p',services()[service]);
+const label=add('label',t('इलाका और शहर','Area and city'));label.htmlFor='area';
+const a=add('input','');a.id='area';a.placeholder=t('जैसे खानपुर, दिल्ली','e.g. Khanpur, Delhi');a.value=area;a.maxLength=55;a.oninput=()=>area=a.value;
+let d;
+if(mode===0){
+add('label',t('किस तारीख से?','Start date')).htmlFor='date';d=add('input','');d.type='date';d.id='date';d.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date());d.value=date;d.oninput=()=>date=d.value;
+}
+const err=add('small','');err.role='alert';
+btn(t('आगे बढ़ें','Continue'),()=>{if(!/\p{L}/u.test(area)||/\d{8}/.test(area)){err.textContent=t('सिर्फ इलाके और शहर का नाम लिखें।','Enter only your area and city.');a.focus();return}
+if(d&&(!date||!d.checkValidity())){err.textContent=t('आज या आगे की तारीख चुनें।','Select today or a future date.');d.focus();return}
+go(mode!==2&&![1,6].includes(service)?3:4)}).className='primary';
+}else if(step===3){
+add('p',t('कितने घंटे की सेवा चाहिए?','How many hours of care do you need?'));shifts().forEach((s,i)=>btn(s,()=>{hours=i;go(4)}));
+}else{
+const msg=[t('नमस्ते, ','Hello, ')+[t('मुझे सेवा की उपलब्धता और रेट बताएं।','Please share availability and pricing.'),t('कृपया रेट बताएं।','Please share the charges.'),t('क्या इस काम के लिए भर्ती हो रही है?','Are you hiring for this role?')][mode],services()[service],area.trim(),date,hours<3?shifts()[hours]:''].filter(Boolean).join('\n');
+add('p',msg);add('small',t('WhatsApp में मैसेज देखकर भेजें। यह सिर्फ पूछताछ है।','Review and send in WhatsApp. This is an enquiry only.'));
+link(t('WhatsApp खोलें ↗','Open WhatsApp ↗'),'https://wa.me/919717574204?text='+encodeURIComponent(msg)).className='primary';
+}
+if(step){btn(t('← पीछे','← Back'),()=>go(step===4&&(mode===2||[1,6].includes(service))?2:step-1));if(step>1)btn(t('फिर से शुरू करें','Start over'),reset)}
+panel.scrollTop=0;
+}
+function close(){if(!solo){panel.hidden=true;launch.hidden=false;reset();launch.focus()}}
+launch.onclick=()=>{launch.hidden=true;panel.hidden=false;reset();q('#lang').focus()};
+q('#lang').onclick=()=>{en=!en;render()};q('#close').onclick=close;root.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+if(solo){panel.className='solo';q('#close').hidden=true;launch.click()}
+})();
+
+</script>
 </body>
 </html>
