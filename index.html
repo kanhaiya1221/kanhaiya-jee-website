@@ -117,8 +117,8 @@ body:has(kj-care) .floating-whatsapp{background:#145d45}
 #kj-review-form .kj-stars label:has(:checked){border-color:var(--gold)}
 #kj-review-form .kj-stars label:is(:has(:checked),:has(~ label :checked)) span{color:var(--gold);opacity:1}
 @media(hover:hover){
-#kj-review-form .kj-stars label:is(:hover,:has(~ label:hover)) span{color:var(--gold);opacity:1}
-#kj-review-form .kj-stars label:hover ~ label span{color:var(--muted);opacity:.64}
+#kj-review-form .kj-stars:not(:has(input:focus-visible)) label:is(:hover,:has(~ label:hover)) span{color:var(--gold);opacity:1}
+#kj-review-form .kj-stars:not(:has(input:focus-visible)) label:hover ~ label span{color:var(--muted);opacity:.64}
 }
 .review-info{font-size:14px;color:var(--muted);margin-bottom:16px}
 .review-info summary{cursor:pointer;text-decoration:underline}
