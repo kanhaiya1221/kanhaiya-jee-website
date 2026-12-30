@@ -518,11 +518,11 @@ footer{padding:0 20px 16px;font-size:13px;color:#57625e}footer a{padding:0;borde
 </style><button id="open">✦ Care Chat</button><section hidden aria-label="Care chat"><header><div><strong>Kanhaiya Jee</strong><small>Nursing Home Care Centre</small></div><button id="lang"></button><button id="close" aria-label="Close">×</button></header><main aria-live="polite"></main><footer></footer></section>`;
 const q=s=>root.querySelector(s),panel=q('section'),main=q('main'),launch=q('#open');
 let en=false,step=0,mode=0,service=0,area='',date='',hours=0;
-const t=(h,e)=>en?e:h,services=()=>en?['Qualified nursing','Physiotherapy','Nursing assistant (GDA)','Emergency staff (EMT)','Housekeeping','Aaya / Maid','Ambulance service']:['नर्सिंग सेवा','फिजियोथेरेपी','नर्सिंग असिस्टेंट (GDA)','इमरजेंसी स्टाफ (EMT)','हाउसकीपिंग','आया / मेड','एम्बुलेंस सेवा'],shifts=()=>en?['8 hours','12 hours','24 hours','Discuss with team']:['8 घंटे','12 घंटे','24 घंटे','टीम से बात करके तय करेंगे'];
+const t=(h,e)=>en?e:h,services=()=>en?['Qualified nursing','Physiotherapy','Nursing assistant (GDA)','Emergency staff (EMT)','Housekeeping','Aaya / Maid','Ambulance service']:['नर्सिंग सेवा','फिजियोथेरेपी','नर्सिंग असिस्टेंट (GDA)','इमरजेंसी स्टाफ (EMT)','हाउसकीपिंग','आया / मेड','एम्बुलेंस सेवा'],shifts=()=>en?['12 hours','24 hours','Discuss with team']:['12 घंटे','24 घंटे','टीम से बात करके तय करेंगे'];
 function add(tag,text,action){const x=document.createElement(tag);x.textContent=text;if(action)x.onclick=action;main.append(x);return x}
 const btn=(s,f)=>add('button',s,f),link=(s,url)=>{const a=add('a',s);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
 function go(n){step=n;render()}
-function reset(){area=date='';hours=3;go(0)}
+function reset(){area=date='';hours=2;go(0)}
 function render(){
 panel.lang=en?'en':'hi';q('#lang').textContent=t('English','हिन्दी');main.replaceChildren();
 q('footer').innerHTML=t('मेडिकल रिपोर्ट या निजी जानकारी यहाँ न लिखें। इमरजेंसी में ','Do not enter medical or personal details. In an emergency call ')+'<a href="tel:112">112</a>'+t(' पर कॉल करें।','.');
@@ -534,7 +534,7 @@ link(t('टीम को कॉल करें','Call the team')+' · 971757420
 link(t('Google Maps पर देखें','View on Google Maps'),'https://maps.app.goo.gl/5m6826qxDTF3zTWM9');
 }else if(step===1){
 add('p',mode===2?t('किस काम के लिए पूछना है?','Which role interests you?'):mode?t('रेट हमारी टीम बताएगी। कौन सी सेवा चाहिए?','Our team confirms prices. Which service do you need?'):t('कौन सी सेवा चाहिए?','Which service do you need?'));
-services().forEach((s,i)=>btn(s,()=>{service=i;hours=3;go(2)}));
+services().forEach((s,i)=>btn(s,()=>{service=i;hours=2;go(2)}));
 }else if(step===2){
 add('p',services()[service]);
 const label=add('label',t('इलाका और शहर','Area and city'));label.htmlFor='area';
@@ -550,7 +550,7 @@ go(mode!==2&&![1,6].includes(service)?3:4)}).className='primary';
 }else if(step===3){
 add('p',t('कितने घंटे की सेवा चाहिए?','How many hours of care do you need?'));shifts().forEach((s,i)=>btn(s,()=>{hours=i;go(4)}));
 }else{
-const msg=[t('नमस्ते, ','Hello, ')+[t('मुझे सेवा की उपलब्धता और रेट बताएं।','Please share availability and pricing.'),t('कृपया रेट बताएं।','Please share the charges.'),t('क्या इस काम के लिए भर्ती हो रही है?','Are you hiring for this role?')][mode],services()[service],area.trim(),date,hours<3?shifts()[hours]:''].filter(Boolean).join('\n');
+const msg=[t('नमस्ते, ','Hello, ')+[t('मुझे सेवा की उपलब्धता और रेट बताएं।','Please share availability and pricing.'),t('कृपया रेट बताएं।','Please share the charges.'),t('क्या इस काम के लिए भर्ती हो रही है?','Are you hiring for this role?')][mode],services()[service],area.trim(),date,hours<2?shifts()[hours]:''].filter(Boolean).join('\n');
 add('p',msg);add('small',t('WhatsApp में मैसेज देखकर भेजें। यह सिर्फ पूछताछ है।','Review and send in WhatsApp. This is an enquiry only.'));
 link(t('WhatsApp खोलें ↗','Open WhatsApp ↗'),'https://wa.me/919717574204?text='+encodeURIComponent(msg)).className='primary';
 }
